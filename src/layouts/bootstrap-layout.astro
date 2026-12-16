@@ -20,6 +20,22 @@ const { title } = Astro.props
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <script
+      is:inline
+      async
+      src='https://www.googletagmanager.com/gtm.js?id=GTM-NT9N9G8Z'
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+      })
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+    </script>
     <link rel='icon' type='image/svg+xml' href={stormwildlogo.src} />
     <meta name='generator' content={Astro.generator} />
     <title>{title} - {SITE_NAME}</title>
