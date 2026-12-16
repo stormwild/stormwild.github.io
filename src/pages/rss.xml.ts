@@ -29,7 +29,7 @@ export const GET: APIRoute = async (context) => {
       // `<title>` field in individual `<item>`s
       title: post.data.title,
       // `<link>` field in individual `<item>`s
-      link: new URL(post.slug, context.site).href,
+      link: new URL(post.id, context.site).href,
       // `<description>` field in individual `<item>`s
       description: post.data.description,
       // `<pubDate>` field in individual `<item>`s

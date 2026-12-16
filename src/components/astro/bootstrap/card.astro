@@ -15,7 +15,7 @@ const { prefix = BLOG_POST_ROOT, post } = Astro.props
     <h5 class='card-title'>{post.data.title}</h5>
     <p class='card-text'>{post.data.description}</p>
     <a
-      href={join([prefix, post.slug])}
+      href={join([prefix, post.id])}
       class='icon-link gap-1 icon-link-hover stretched-link'
     >
       Continue reading

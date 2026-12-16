@@ -35,7 +35,7 @@ const prefix = BLOG_POST_ROOT
       {trunc(main.data.description, 150)}
     </p>
     <p class='lead mb-0'>
-      <a href={join([prefix, main.slug])} class='text-muted'
+      <a href={join([prefix, main.id])} class='text-muted'
         ><small>Continue reading...</small></a
       >
     </p>
@@ -63,7 +63,7 @@ const prefix = BLOG_POST_ROOT
               })}
             </div>
             <p class='card-text mb-auto'>{trunc(post.data.description, 41)}</p>
-            <ContinueReadingBtn paths={[prefix, post.slug]} />
+            <ContinueReadingBtn paths={[prefix, post.id]} />
           </div>
           <div class='col-md-4 d-none d-lg-block'>
             <Image
