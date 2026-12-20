@@ -1,25 +1,23 @@
 ---
-
 ---
-
-<div class='container'>
-  <footer
-    class='d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top'
-  >
-    <p class='col mb-0 text-body-secondary'>
-      &copy; Copyright 2024 Alexander R. Torrijos.
-    </p>
-
-    <!-- <a href="/" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
-        <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"></use></svg>
-      </a>
-  
-      <ul class="nav col-md-4 justify-content-end">
-        <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
-        <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li>
-        <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li>
-        <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li>
-        <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">About</a></li>
-      </ul> -->
-  </footer>
-</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="/" aria-label="Stormwild home">stormwild<span>.</span></a>
+    <p>Independent thinking. Considered engineering. Useful things built well.</p>
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} Alexander R. Torrijos</span>
+      <a href="/rss.xml">RSS feed ↗</a>
+      <a href="https://github.com/stormwild/" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+<style>
+.site-footer{padding:3rem 0 2rem;background:#101715;color:#8e9c91}
+.footer-inner{max-width:1240px;border-top:1px solid rgba(221,232,218,.16);padding-top:2rem}
+.footer-brand{color:#f2f2e9;font:600 1.25rem 'DM Sans',sans-serif;letter-spacing:-.06em;text-decoration:none}
+.footer-brand span{color:#b8cc9d}
+.site-footer p{margin:.6rem 0 2rem;color:#8e9c91;font-size:.85rem}
+.footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 1.5rem;padding-top:1rem;border-top:1px solid rgba(221,232,218,.1);color:#718076;font:.68rem 'IBM Plex Mono',monospace}
+.footer-meta a{color:#aab8ad;text-decoration:none}
+.footer-meta a:hover{color:#b8cc9d}
+</style>
