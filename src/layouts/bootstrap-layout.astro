@@ -1,6 +1,5 @@
 ---
 import 'bootstrap/dist/css/bootstrap.min.css'
-
 import Header from '@components/astro/bootstrap/header.astro'
 import stormwildlogo from '@assets/svg/stormwild-logo.svg'
 import Footer from '@components/astro/bootstrap/footer.astro'
@@ -8,58 +7,55 @@ import { SITE_NAME, RSS_SITE_NAME } from '@lib/common/constants'
 import ScrollTop from '@components/astro/bootstrap/scroll-top.astro'
 import Svg from '@components/astro/bootstrap/svg.astro'
 
-interface Props {
-  title: string
-}
-
+interface Props { title: string }
 const { title } = Astro.props
+const description = 'Alexander R. Torrijos — senior full-stack engineer working across .NET, cloud architecture, APIs, data, and modern web applications.'
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
 ---
-
 <!doctype html>
-<html lang='en' data-bs-theme='dark'>
+<html lang="en" data-bs-theme="dark">
   <head>
-    <meta charset='UTF-8' />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <script
-      is:inline
-      async
-      src='https://www.googletagmanager.com/gtm.js?id=GTM-NT9N9G8Z'
-    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101715" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={`${title} - ${SITE_NAME}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NT9N9G8Z"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({
-        'gtm.start': new Date().getTime(),
-        event: 'gtm.js',
-      })
-      function gtag() {
-        dataLayer.push(arguments)
-      }
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
+      function gtag() { dataLayer.push(arguments) }
       gtag('js', new Date())
     </script>
-    <link rel='icon' type='image/svg+xml' href={stormwildlogo.src} />
-    <meta name='generator' content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={stormwildlogo.src} />
+    <meta name="generator" content={Astro.generator} />
     <title>{title} - {SITE_NAME}</title>
-    <link
-      rel='alternate'
-      type='application/rss+xml'
-      title={RSS_SITE_NAME}
-      href={`${Astro.site}rss.xml`}
-    />
+    <link rel="alternate" type="application/rss+xml" title={RSS_SITE_NAME} href={`${Astro.site}rss.xml`} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <slot />
+    <main id="main-content"><slot /></main>
     <Footer />
     <ScrollTop />
     <Svg />
   </body>
 </html>
-
 <style is:global>
-  [data-bs-theme='dark'] {
-    --bs-body-color: #c3c6c6;
-  }
+:root{color-scheme:dark;--bs-body-bg:#101715;--bs-body-color:#d5ddd4;--bs-emphasis-color:#f2f2e9;--bs-secondary-color:#9eaca2;--bs-border-color:rgba(221,232,218,.16);--bs-link-color:#b8cc9d;--bs-link-hover-color:#d0dfbd;--site-ink:#101715;--site-paper:#f0f0e9;--site-moss:#b8cc9d}
+html{scroll-behavior:smooth}
+body{min-width:320px;margin:0;background:var(--site-ink);color:var(--bs-body-color);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #b8cc9d;outline-offset:3px}
+.skip-link{position:absolute;top:.5rem;left:.5rem;z-index:1000;padding:.75rem 1rem;transform:translateY(-160%);background:#f0f0e9;color:#101715}
+.skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
-<script>
-  import 'bootstrap/dist/js/bootstrap.min.js'
-</script>
+<script>import 'bootstrap/dist/js/bootstrap.min.js'</script>
