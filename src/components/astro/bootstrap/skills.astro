@@ -1,40 +1,55 @@
 ---
 import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
-
 const skills = await getCollection('skills')
-
 skills.sort((a, b) => a.data.order - b.data.order)
 ---
-
-<div class='container text-center mb-5'>
-  <div class='row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4'>
-    {
-      skills.map((skill) => (
-        <div class='col'>
-          <div class='card'>
-            <Image
-              src={skill.data.logo}
-              alt={skill.data.skill}
-              class='card-img-top img-fluid'
-              loading='eager'
-            />
-
-            <div class='card-body'>
-              <h4 class='card-title'>{skill.data.skill}</h4>
-            </div>
-            <ul class='list-group list-group-flush'>
-              <li class='list-group-item'>
-                Proficiency:{' '}
-                <span class='ml-2 badge badge-pill badge-info'>
-                  {skill.data.proficiency}/10
-                </span>
-              </li>
-              <li class='list-group-item'>{skill.data.label}</li>
-            </ul>
+<section class="skills-section" aria-labelledby="skills-title">
+  <div class="container skills-container">
+    <div class="section-heading">
+      <div><p class="section-kicker">02 — THE TOOLKIT</p><h2 id="skills-title">A broad view.<br /><em>Deep engineering.</em></h2></div>
+      <p class="section-intro">I move between application code, data, infrastructure, and the details that make software maintainable. These are the technologies I work with across the stack.</p>
+    </div>
+    <div class="skills-grid">
+      {skills.map((skill, index) => (
+        <article class="skill-item">
+          <div class="skill-topline"><span class="skill-number">{String(index + 1).padStart(2, '0')}</span><span class="skill-level">{skill.data.label}</span></div>
+          <div class="skill-main">
+            <div class="skill-logo"><Image src={skill.data.logo} alt="" loading="lazy" /></div>
+            <div><h3>{skill.data.skill}</h3><p>Proficiency <strong>{skill.data.proficiency}/10</strong></p></div>
           </div>
-        </div>
-      ))
-    }
+          <div class="skill-meter" role="img" aria-label={`${skill.data.skill}: ${skill.data.proficiency} out of 10`}><span style={`--skill-progress: ${skill.data.proficiency * 10}%`}></span></div>
+        </article>
+      ))}
+    </div>
+    <div class="skills-footer"><span>Curiosity is part of the job.</span><a href="/profile">More about my experience <span aria-hidden="true">↗</span></a></div>
   </div>
-</div>
+</section>
+<style>
+.skills-section{padding:clamp(5rem,9vw,8rem) 0;background:#f0f0e9;color:#202a24}
+.skills-container{max-width:1240px}
+.section-heading{display:grid;grid-template-columns:1fr .65fr;align-items:end;gap:3rem;margin-bottom:3.5rem}
+.section-kicker{margin:0 0 1.25rem;color:#71816f;font:500 .7rem 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.section-heading h2{margin:0;color:#202a24;font:600 clamp(2.8rem,5vw,4.8rem)/.98 'DM Sans',sans-serif;letter-spacing:-.07em}
+.section-heading h2 em{color:#71816f;font:italic 400 1em Georgia,serif;letter-spacing:-.06em}
+.section-intro{max-width:430px;margin:0 0 .25rem;color:#69756b;font-size:1rem;line-height:1.8}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cbd0c5;border-left:1px solid #cbd0c5}
+.skill-item{min-width:0;padding:1.45rem 1.5rem 1.35rem;border-right:1px solid #cbd0c5;border-bottom:1px solid #cbd0c5;transition:background .35s cubic-bezier(.2,.8,.2,1)}
+.skill-item:hover{background:#e5e9df}
+.skill-topline{display:flex;justify-content:space-between;gap:.5rem;color:#879185;font:.65rem 'IBM Plex Mono',monospace}
+.skill-level{text-align:right}
+.skill-main{display:flex;align-items:center;gap:1rem;margin:1.8rem 0 1.25rem}
+.skill-logo{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;background:#e2e7dc;border-radius:3px}
+.skill-logo img{width:28px;height:28px;object-fit:contain}
+.skill-main h3{margin:0;color:#26332b;font:600 1.05rem 'DM Sans',sans-serif;letter-spacing:-.03em}
+.skill-main p{margin:.25rem 0 0;color:#7a8578;font-size:.75rem}
+.skill-main strong{color:#4b624d;font-family:'IBM Plex Mono',monospace;font-weight:500}
+.skill-meter{height:2px;background:#d7dcd1}
+.skill-meter span{display:block;width:var(--skill-progress);height:100%;background:#70896c}
+.skills-footer{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;color:#7c877b;font:.75rem 'IBM Plex Mono',monospace}
+.skills-footer a{color:#405a44;text-decoration:none;border-bottom:1px solid #9eae9a;padding-bottom:.25rem}
+.skills-footer a span{margin-left:.5rem}
+@media(max-width:767.98px){.section-heading{grid-template-columns:1fr;gap:1.5rem;margin-bottom:2.5rem}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-item{padding:1.15rem}.skill-main{gap:.7rem}.skill-logo{flex-basis:40px;width:40px;height:40px}.skill-main h3{font-size:.95rem}}
+@media(max-width:420px){.skills-grid{grid-template-columns:1fr}.skills-footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.skill-item{transition:none}}
+</style>

@@ -4,67 +4,53 @@ import logo from '@assets/svg/stormwild-logo.svg'
 import { pages } from '@lib/nav/pages'
 import Search from './search.astro'
 ---
-
-<nav class='navbar navbar-expand-lg bg-dark-subtle' data-bs-theme='dark'>
-  <div class='container container-xl'>
-    <a class='navbar-brand' href='/'>
-      <Image
-        src={logo}
-        alt='Stormwild'
-        width='30'
-        height='30'
-        class='d-inline-block align-text-top'
-        loading='eager'
-      />
-      <span class='text-uppercase align-bottom'>Stormwild</span>
-    </a>
-    <button
-      class='navbar-toggler'
-      type='button'
-      data-bs-toggle='collapse'
-      data-bs-target='#navbarSupportedContent'
-      aria-controls='navbarSupportedContent'
-      aria-expanded='false'
-      aria-label='Toggle navigation'
-    >
-      <span class='navbar-toggler-icon'></span>
-    </button>
-    <div class='collapse navbar-collapse' id='navbarSupportedContent'>
-      <ul class='navbar-nav ms-auto mb-2 mb-lg-0'>
-        {
-          pages.map((page) => (
-            <li class='nav-item'>
-              <a class='nav-link' href={page.href} role='button'>
-                <span>{page.text}</span>
-              </a>
-            </li>
-          ))
-        }
-        <li class='nav-item'>
-          <a href='/rss.xml' class='nav-link icon-link' title='RSS'>
-            <svg class='bi bi-rss-fill'>
-              <use xlink:href='#rss-fill'></use>
-            </svg> &nbsp;
-          </a>
-        </li>
-      </ul>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+    <div class="container container-xl">
+      <a class="navbar-brand site-brand" href="/" aria-label="Stormwild home">
+        <Image src={logo} alt="" width={34} height={34} loading="eager" />
+        <span>stormwild<span class="brand-period">.</span></span>
+      </a>
+      <button class="navbar-toggler site-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto site-nav-links">
+          {pages.map((page) => <li class="nav-item"><a class="nav-link" href={page.href}><span>{page.text}</span></a></li>)}
+          <li class="nav-item"><a href="/rss.xml" class="nav-link rss-link" title="RSS feed" aria-label="RSS feed"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#rss-fill"></use></svg></a></li>
+        </ul>
+      </div>
+      <div class="site-search"><Search /></div>
     </div>
-    <Search />
-  </div>
-</nav>
-
+  </nav>
+</header>
 <script>
   const pathname = window.location.pathname
-  const links = document.querySelectorAll('.nav-link')
-
-  const activeLink = Array.from(links).find(
-    (link) =>
-      link.getAttribute('href') === pathname ||
-      link.getAttribute('href') === pathname.slice(0, -1)
-  )
-
+  const links = document.querySelectorAll('.site-nav .nav-link')
+  const activeLink = Array.from(links).find((link) => {
+    const href = link.getAttribute('href')
+    return href === pathname || (href !== '/' && href === pathname.replace(/\/$/, ''))
+  })
   if (activeLink) {
     activeLink.classList.add('active')
     activeLink.setAttribute('aria-current', 'page')
   }
 </script>
+<style>
+.site-header{position:relative;z-index:20;padding:1rem 0 0;background:#101715}
+.site-nav{max-width:1380px;margin:0 auto;padding:.55rem .85rem;border:1px solid rgba(221,232,218,.12);border-radius:4px;background:rgba(31,42,36,.88)}
+.site-brand{display:inline-flex;align-items:center;gap:.65rem;color:#f2f2e9;font:600 1.15rem 'DM Sans',sans-serif;letter-spacing:-.05em}
+.site-brand:hover{color:#c1d2a8}
+.site-brand img{width:32px;height:32px}
+.brand-period{color:#b8cc9d}
+.site-nav-links{align-items:center;gap:.35rem}
+.site-nav-links .nav-link{padding:.65rem .85rem;color:#aab8ad;font:500 .78rem 'IBM Plex Mono',monospace;transition:color .25s ease}
+.site-nav-links .nav-link:hover,.site-nav-links .nav-link.active{color:#d0dfbd}
+.site-nav-links .nav-link.active{position:relative}
+.site-nav-links .nav-link.active:after{position:absolute;right:.85rem;bottom:.35rem;left:.85rem;height:1px;background:#b8cc9d;content:''}
+.rss-link svg{width:15px;height:15px}
+.site-toggler{border-color:rgba(221,232,218,.25)}
+.site-toggler:focus{box-shadow:0 0 0 .2rem rgba(184,204,157,.2)}
+.site-search{margin-left:1rem}
+@media(max-width:991.98px){.site-nav{margin:0 1rem}.site-nav-links{align-items:stretch;padding:.8rem 0}.site-nav-links .nav-link.active:after{right:auto;width:2rem}.site-search{margin:0 0 .5rem}.site-search form{margin-left:0!important}}
+</style>
